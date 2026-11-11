@@ -12,6 +12,7 @@
     "@lucide/astro": "^1.51.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.5",
+    "opentype.js": "^2.0.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
