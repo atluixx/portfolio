@@ -11,7 +11,6 @@ const colors = `--light-background:${c.light.background};--light-foreground:${c.
 const external = (href: string) => href.startsWith('http');
 const linkAttrs = (href: string) => external(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 const sectionLabel = 'display-font text-[12px] font-normal uppercase tracking-[2px] text-soft';
-const textLink = 'text-ink underline decoration-muted underline-offset-[3px] transition-[opacity,text-decoration-color] duration-200 hover:opacity-75 hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink';
 ---
 <!doctype html>
 <html lang={site.meta.language} data-theme={site.theme.default} style={colors}>
@@ -36,57 +35,92 @@ const textLink = 'text-ink underline decoration-muted underline-offset-[3px] tra
     <meta name="twitter:image" content={openGraphImageUrl} />
     <meta name="theme-color" content={c.dark.background} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/momo-trust-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin />
     <title>{site.meta.title}</title>
     <script is:inline>
       try { document.documentElement.dataset.theme = localStorage.getItem('theme') || document.documentElement.dataset.theme; } catch {}
     </script>
   </head>
-  <body class="font-mono text-[15px] leading-[1.55]">
-    <div class="fixed top-4 right-4 z-10 flex items-center gap-2">
-      <button id="theme-toggle" class="inline-flex min-h-11 cursor-pointer items-center px-2 text-[12px] text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" type="button" aria-label={site.ui.themeToggleLabel}>[{site.theme.default}]</button>
-      <button id="copy-email" class="inline-flex min-h-11 cursor-pointer items-center px-2 text-[12px] text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" type="button" data-email={site.contact.email} data-label={site.contact.copyLabel} data-copied-label={site.contact.copiedLabel} title={site.contact.email}>{site.contact.copyLabel}</button>
-      <a class="inline-flex min-h-11 items-center px-2 text-[12px] text-ink underline decoration-muted underline-offset-[3px] transition-colors hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" href={`mailto:${site.contact.email}`} title={site.contact.email}>{site.contact.label}</a>
-      <span id="email-fallback" class="absolute top-full right-0 mt-1 max-w-[calc(100vw-32px)] break-all rounded-sm border border-line bg-page px-3 py-2 text-[12px] text-ink select-text" role="status" hidden>{site.contact.email}</span>
-    </div>
-    <main class="mx-auto w-full max-w-[680px] max-[720px]:px-6">
-      <div class="flex min-h-svh flex-col justify-center py-16">
-        <header class="enter flex items-center gap-[20px]" style="--delay:30ms">
-          <img class="h-[85px] w-[85px] shrink-0 rounded-full border border-line object-cover brightness-[.72] transition-[filter,transform] duration-300 hover:scale-[1.04] hover:brightness-100" src={site.profile.image} alt={site.profile.imageAlt} width="85" height="85" />
-          <div class="min-w-0">
-            <h1 class="display-font text-[23px] leading-[1.35] font-normal tracking-[-.6px] text-ink max-[420px]:text-[20px]">{site.profile.name}</h1>
-            <p class="mt-[3px] text-[14px] leading-[1.4] text-muted max-[420px]:text-[12px]">{site.profile.tagline}</p>
-            <p class="mt-[7px] text-[12px] text-soft">{site.profile.location}</p>
-          </div>
-        </header>
-
-        <section class="enter mt-[34px]" style="--delay:125ms" aria-labelledby="about-title">
-          <h2 id="about-title" class={sectionLabel}>{site.about.label}</h2>
-          <p class="mt-[13px] max-w-[600px] text-[14px] leading-[1.7] text-muted">{site.about.text}</p>
-        </section>
-
-        <section class="enter mt-[34px]" style="--delay:215ms" aria-labelledby="projects-title">
-          <h2 id="projects-title" class={sectionLabel}>{site.work.label}</h2>
-          <ul class="mt-[15px] space-y-[9px]">
-            {site.work.projects.map((project, index) => <li class="enter text-[15px] leading-[24px] max-[420px]:text-[14px]" style={`--delay:${245 + index * site.motion.projectStaggerMs}ms`}><a class={textLink} href={project.href} {...linkAttrs(project.href)}>{project.name}</a><span class="text-muted"> — {project.summary}</span></li>)}
-          </ul>
-          <a class="group mt-[25px] inline-flex items-center gap-[8px] text-[14px] text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink" href={site.work.allHref} {...linkAttrs(site.work.allHref)}><span class="underline decoration-muted underline-offset-[3px] transition-colors group-hover:decoration-ink">{site.work.githubLabel}</span><Icon name="arrowRight" size={16} strokeWidth={1.7} class="transition-transform duration-200 group-hover:translate-x-1" /></a>
-        </section>
-
+  <body class="flex min-h-svh flex-col font-mono text-[15px] leading-[1.55]">
+    <header class="enter fixed inset-x-0 top-4 z-20 px-4" style="--delay:0ms">
+      <nav class="mx-auto flex h-[52px] w-full max-w-[1080px] items-center gap-1 rounded-standard border border-line bg-page/85 px-2 shadow-lg backdrop-blur" aria-label="Primary">
+        <a href="#top" class="display-font px-3 text-[15px] tracking-[-.4px] text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">luiz<span class="text-soft">.</span></a>
+        <span class="ml-auto flex items-center">
+          <button id="theme-toggle" class="grid h-11 w-11 cursor-pointer place-items-center rounded-standard text-muted transition-colors hover:bg-line hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" type="button" aria-label={site.ui.themeToggleLabel}>
+            <span class="sun-icon"><Icon name="sun" size={17} /></span>
+            <span class="moon-icon"><Icon name="moon" size={17} /></span>
+          </button>
+        </span>
+      </nav>
+    </header>
+    <main id="top" class="mx-auto flex w-full max-w-[1080px] flex-1 flex-col justify-center px-6">
+      <div class="grid items-center gap-6 pt-24 pb-4 md:grid-cols-[1fr_auto]">
+        <div class="enter min-w-0" style="--delay:0ms">
+          <h1 class="display-font text-[34px] leading-[1.05] font-normal tracking-[-1px] text-ink max-[640px]:text-[30px]">{site.profile.name}</h1>
+          <p class="mt-2 max-w-[520px] text-[14px] leading-[1.6] text-muted">{site.profile.tagline}</p>
+          <p class="mt-3 text-[12px] text-soft">{site.profile.location}</p>
+        </div>
+        <img class="enter h-20 w-20 shrink-0 rounded-standard border border-line object-cover brightness-[.72] transition-[filter,transform] duration-300 hover:scale-[1.04] hover:brightness-100 md:h-24 md:w-24" style="--delay:60ms" src={site.profile.image} alt={site.profile.imageAlt} width="96" height="96" />
       </div>
+
+      <section id="work" class="enter mt-[28px] scroll-mt-24" style="--delay:125ms" aria-labelledby="projects-title">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="projects-title" class={sectionLabel}>{site.work.label}</h2>
+          <a class="group inline-flex shrink-0 items-center gap-1 text-[12px] text-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink" href={site.work.allHref} {...linkAttrs(site.work.allHref)}><span>{site.work.githubLabel}</span><Icon name="arrowRight" size={13} strokeWidth={1.7} class="transition-transform duration-200 group-hover:translate-x-0.5" /></a>
+        </div>
+        <ul class="mt-[10px]">
+          {site.work.projects.map((project, index) => (
+            <li class="enter border-t border-line last:border-b" style={`--delay:${155 + index * site.motion.projectStaggerMs}ms`}>
+              <a class="group flex items-baseline gap-5 px-1 py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:gap-8" href={project.href} {...linkAttrs(project.href)}>
+                <span class="min-w-0 flex-1">
+                  <span class="flex flex-wrap items-baseline gap-x-3">
+                    <span class="display-font text-[19px] leading-tight font-normal tracking-[-.4px] text-ink underline decoration-muted decoration-1 underline-offset-[4px] transition-colors group-hover:decoration-ink max-[640px]:text-[17px]">{project.name}</span>
+                  </span>
+                  <span class="mt-1 block max-w-[640px] text-[13px] leading-[1.6] text-muted">{project.detail}</span>
+                </span>
+                <span class="shrink-0 text-muted transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-ink" aria-hidden="true"><Icon name="arrowRight" size={18} strokeWidth={1.7} class="-rotate-45" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="about" class="enter mt-[28px] scroll-mt-24" style="--delay:175ms" aria-labelledby="about-title">
+        <div class="rounded-standard border border-line p-5 md:p-6">
+          <h2 id="about-title" class={sectionLabel}>{site.about.label}</h2>
+          <p class="display-font mt-[10px] max-w-[640px] text-[17px] leading-[1.5] font-normal tracking-[-.3px] text-ink max-[640px]:text-[16px]">{site.about.text}</p>
+        </div>
+      </section>
+
+      <section id="contact" class="enter mt-[28px] scroll-mt-24 pb-8" style="--delay:215ms" aria-labelledby="contact-title">
+        <h2 id="contact-title" class={sectionLabel}>{site.contact.label}</h2>
+        <p class="mt-[10px] text-[13px] text-muted">{site.profile.availability}</p>
+        <div class="relative mt-[10px] flex flex-wrap items-center gap-3">
+          <a class="inline-flex min-h-12 items-center rounded-standard border border-accent px-6 text-[15px] text-ink transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgb(0,0,0,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink" href={`mailto:${site.contact.email}`} title={site.contact.email}>{site.contact.email}</a>
+          <button id="copy-email" class="grid h-11 w-11 cursor-pointer place-items-center rounded-standard text-muted transition-colors hover:bg-line hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" type="button" data-email={site.contact.email} title={site.contact.email} aria-label={site.contact.copyLabel}>
+            <span id="copy-default"><Icon name="copy" size={15} /></span>
+            <span id="copy-done" class="hidden"><Icon name="check" size={15} /></span>
+          </button>
+          <span id="email-fallback" class="absolute top-full left-0 mt-1 max-w-[calc(100vw-32px)] break-all rounded-standard border border-line bg-page px-3 py-2 text-[12px] text-ink select-text" role="status" hidden>{site.contact.email}</span>
+        </div>
+      </section>
     </main>
-    <nav class="social-nav fixed right-4 bottom-4 z-10 flex items-center" aria-label={site.social.label}>
-      {site.social.links.map((link) => <a class="group grid h-11 w-11 place-items-center text-muted no-underline transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" href={link.href} {...linkAttrs(link.href)} aria-label={link.label} title={link.label}><span class="grid h-9 w-9 place-items-center rounded-md border border-line transition-colors duration-200 group-hover:border-muted group-hover:text-ink"><BrandIcon name={link.icon} size={17} /></span></a>)}
-    </nav>
+    <footer class="border-t border-line">
+      <div class="mx-auto flex w-full max-w-[1080px] flex-wrap items-center gap-x-4 gap-y-1 px-6 py-4">
+        <span class="text-[12px] text-soft">© 2026 {site.profile.name}</span>
+        <span class="text-[12px] text-soft">Designed and built by yours truly, with Astro</span>
+        <nav class="ml-auto flex items-center gap-1" aria-label={site.social.label}>
+          {site.social.links.map((link) => <a class="grid h-9 w-9 place-items-center rounded-standard text-muted transition-colors hover:bg-line hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" href={link.href} {...linkAttrs(link.href)} aria-label={link.label} title={link.label}><BrandIcon name={link.icon} size={16} /></a>)}
+        </nav>
+      </div>
+    </footer>
     <script is:inline>
       const toggle = document.getElementById('theme-toggle');
-      const syncLabel = () => { if (toggle) toggle.textContent = `[${document.documentElement.dataset.theme}]`; };
-      syncLabel();
       toggle?.addEventListener('click', () => {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = next;
         try { localStorage.setItem('theme', next); } catch {}
-        syncLabel();
       });
       const copyEmail = document.getElementById('copy-email');
       const emailFallback = document.getElementById('email-fallback');
@@ -94,10 +128,14 @@ const textLink = 'text-ink underline decoration-muted underline-offset-[3px] tra
         const email = copyEmail.dataset.email;
         if (!email) return;
         emailFallback?.setAttribute('hidden', '');
+        const show = (ok) => {
+          document.getElementById('copy-default')?.classList.toggle('hidden', !ok);
+          document.getElementById('copy-done')?.classList.toggle('hidden', ok);
+        };
         try {
           await navigator.clipboard.writeText(email);
-          copyEmail.textContent = copyEmail.dataset.copiedLabel || '';
-          setTimeout(() => { copyEmail.textContent = copyEmail.dataset.label || ''; }, 2000);
+          show(false);
+          setTimeout(() => show(true), 2000);
         } catch {
           emailFallback?.removeAttribute('hidden');
         }

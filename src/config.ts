@@ -2,7 +2,7 @@
 export const site = {
   meta: {
     title: 'Luiz Miranda',
-    description: 'I turn ideas into useful software.',
+    description: 'I build web apps and automations people actually use.',
     language: 'en',
     siteUrl: 'https://www.luiz.ink',
     openGraphImage: '/og-image.png',
@@ -36,26 +36,39 @@ export const site = {
     image: '/avatar.webp',
     imageAlt: 'Portrait of Luiz Miranda',
     name: 'Luiz Miranda',
-    tagline: 'making useful software for the web',
+    tagline: 'i build web apps and automations people actually use',
     location: 'Fano, Italy',
+    availability: 'Available for part-time work',
   },
   work: {
     label: 'Projects',
     githubLabel: 'Check out my projects',
     allHref: 'https://github.com/atluixx?tab=repositories',
     projects: [
-      { name: 'WSIO', summary: 'link-in-bio pages with click stats', href: 'https://wsio.lol' },
-      { name: 'nine', summary: 'WhatsApp bot with 200+ commands', href: 'https://ninezinho.vercel.app' },
-      { name: 'gftp', summary: 'chunked file transfers in Go', href: 'https://github.com/atluixx/gftp' },
+      {
+        name: 'WSIO',
+        href: 'https://wsio.lol',
+        detail: 'One page for every link you share, with click stats on what people open.',
+      },
+      {
+        name: 'Nine',
+        href: 'https://ninezinho.site',
+        detail: 'Your WhatsApp group with its own economy, games and rules.',
+      },
+      {
+        name: 'Pier Dock',
+        href: 'https://pier-dock.vercel.app',
+        detail: 'Your dock, your way. Apps, windows and widgets on macOS, Windows and Linux. Open source.',
+      },
     ],
   },
   about: {
     label: 'About me',
-    text: "I'm a student and independent developer working with TypeScript and Go. I build web products and developer tools, and I'm open to collaborating on new ones.",
+    text: "I'm Luiz, an aspiring developer building stuff in the web. My current stack includes Typescript & Go, I usually work with web applications or automations (WhatsApp & Telegram), but I also have some projects outside that with some AI help.",
   },
   contact: {
     label: 'Work with me',
-    email: 'luizmiranda.work@outlook.com',
+    email: 'contact@luiz.ink',
     copyLabel: 'Copy email',
     copiedLabel: 'Copied',
   },

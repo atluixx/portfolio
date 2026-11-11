@@ -1,8 +1,12 @@
 ---
 import {
   ArrowRight,
+  Check,
   CircleHelp,
+  Copy,
   Mail,
+  Moon,
+  Sun,
 } from '@lucide/astro';
 
 interface Props { name: string; size?: number; strokeWidth?: number; class?: string }
@@ -10,7 +14,11 @@ const { name, size = 20, strokeWidth = 1.9, class: className } = Astro.props;
 
 const icons = {
   arrowRight: ArrowRight,
+  check: Check,
+  copy: Copy,
   mail: Mail,
+  moon: Moon,
+  sun: Sun,
 } as const;
 const Component = icons[name as keyof typeof icons] ?? CircleHelp;
 ---

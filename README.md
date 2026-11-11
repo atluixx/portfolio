@@ -4,7 +4,7 @@ A static Astro portfolio based on `~/Downloads/fag.png`. It uses Tailwind CSS an
 
 Live site: [www.luiz.ink](https://www.luiz.ink/). The Vercel `portfolio` project is connected to this repository's `main` branch.
 
-Headings use the locally hosted Momo Trust Display font. Its SIL Open Font License is in [`public/fonts/OFL.txt`](public/fonts/OFL.txt).
+Headings use the locally hosted Space Grotesk font and body text uses JetBrains Mono — the typeface of the tools a TypeScript/Go developer lives in. Both are SIL Open Font licensed; see [`public/fonts/OFL.txt`](public/fonts/OFL.txt).
 
 ## Customize
 
