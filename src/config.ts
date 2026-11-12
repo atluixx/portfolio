@@ -47,7 +47,7 @@ export const site = {
     projects: [
       {
         name: 'WSIO',
-        href: 'https://wsio.lol',
+        href: 'https://wsio.lol?ref=portfolio',
         detail: 'One page for every link you share, with click stats on what people open.',
       },
       {

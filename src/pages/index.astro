@@ -109,7 +109,6 @@ const sectionLabel = 'display-font text-[12px] font-normal uppercase tracking-[2
     <footer class="border-t border-line">
       <div class="mx-auto flex w-full max-w-[1080px] flex-wrap items-center gap-x-4 gap-y-1 px-6 py-4">
         <span class="text-[12px] text-soft">© 2026 {site.profile.name}</span>
-        <span class="text-[12px] text-soft">Designed and built by yours truly, with Astro</span>
         <nav class="ml-auto flex items-center gap-1" aria-label={site.social.label}>
           {site.social.links.map((link) => <a class="grid h-9 w-9 place-items-center rounded-standard text-muted transition-colors hover:bg-line hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" href={link.href} {...linkAttrs(link.href)} aria-label={link.label} title={link.label}><BrandIcon name={link.icon} size={16} /></a>)}
         </nav>
