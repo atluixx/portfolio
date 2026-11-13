@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Luiz Miranda — CV</title>
+<style>
+  @font-face {
+    font-family: 'Archivo';
+    src: url('fonts/archivo-latin-400.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Archivo';
+    src: url('fonts/archivo-latin-600.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Archivo';
+    src: url('fonts/archivo-latin-700.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Archivo';
+    src: url('fonts/archivo-latin-800.woff2') format('woff2');
+    font-weight: 800; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #eceae7;
+    color: #111;
+    font-family: 'Archivo', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 16px 64px;
+  }
+  .toolbar {
+    max-width: 700px;
+    margin: 0 auto 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 13px;
+    color: #555;
+  }
+  .toolbar a { color: #555; }
+  .toolbar button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid #cfcdc8;
+    background: #fff;
+    border-radius: 999px;
+    padding: 8px 18px;
+  }
+  .sheet {
+    background: #fff;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 56px 60px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  }
+  header h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+  header .sub { font-size: 14px; color: #333; margin-top: 8px; line-height: 1.6; }
+  header .seek { font-size: 13px; color: #555; margin-top: 4px; }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: 13px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e4e2de;
+  }
+  .contact a { color: #111; text-decoration: none; }
+  .contact .lbl { color: #888; }
+  section { margin-top: 34px; }
+  h2 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+  .item { padding: 14px 0; border-top: 1px solid #e4e2de; }
+  .item:first-of-type { border-top: none; }
+  section > h2 + .item { border-top: none; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .row h3 { font-size: 14.5px; font-weight: 700; }
+  .row .date { font-size: 12px; color: #888; white-space: nowrap; }
+  .item .meta { font-size: 12.5px; color: #555; margin-top: 3px; }
+  .item p.desc { font-size: 13px; line-height: 1.65; color: #333; margin-top: 7px; }
+  .item p.desc + p.desc { margin-top: 5px; }
+  .skills p { font-size: 13px; line-height: 2; color: #333; }
+  .skills strong { font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 14px; border-top: 1px solid #e4e2de; font-size: 12px; color: #888; }
+  @media (max-width: 640px) { .sheet { padding: 36px 24px 44px; } }
+  @page { size: A4; margin: 13mm 14mm; }
+  @media print {
+    body { background: none; padding: 0; }
+    .toolbar { display: none; }
+    .sheet { box-shadow: none; max-width: none; margin: 0; padding: 30px 40px 32px; }
+    section { margin-top: 24px; }
+    .item { padding: 10px 0; }
+    .item p.desc { line-height: 1.5; margin-top: 5px; }
+    .skills p { line-height: 1.75; }
+    header .sub { margin-top: 6px; }
+    header .seek { margin-top: 3px; }
+    .contact { margin-top: 12px; padding-top: 12px; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="window.print()">Imprimir / Salvar como PDF</button>
+    <span style="margin-left:auto"><a href="/cv/">EN</a> · <a href="/cv/it/">IT</a> · PT</span>
+  </div>
+  <div class="sheet">
+    <header>
+      <h1>Luiz Miranda</h1>
+      <p class="sub">Desenvolvedor Backend Júnior. Crio apps web e automações que as pessoas realmente usam.</p>
+      <p class="seek">Busco vagas part-time (remotas ou híbridas flexíveis) conciliando com a escola.</p>
+      <div class="contact">
+        <span><span class="lbl">Email</span> <a href="mailto:contact@luiz.ink">contact@luiz.ink</a></span>
+        <span>+39 327 662 4337</span>
+        <span>Fano, Itália</span>
+        <span><span class="lbl">Site</span> <a href="https://luiz.ink">luiz.ink</a></span>
+        <span><span class="lbl">GitHub</span> <a href="https://github.com/atluixx">github.com/atluixx</a></span>
+        <span><span class="lbl">LinkedIn</span> <a href="https://www.linkedin.com/in/miranda-luiz">linkedin.com/in/miranda-luiz</a></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Experiência</h2>
+      <div class="item">
+        <div class="row"><h3>Desenvolvedor Independente, <a href="https://ninezinho.site" style="color:#111">n9ne</a></h3><span class="date">jul 2026 – Presente</span></div>
+        <p class="desc">Criei um bot de WhatsApp usado por <strong>972 jogadores</strong> em <strong>3 grupos</strong>. Ele processa mais de <strong>325.000 mensagens</strong> e <strong>108.000 comandos</strong>.</p>
+        <p class="desc"><strong>Mais de 200 comandos</strong>, incluindo IA, OCR e transcrição, além de uma API REST para monitoramento. Health checks abaixo de <strong>10 ms</strong>, memória abaixo de <strong>200 MB</strong>. Repo privado, demonstro sob solicitação.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Desenvolvedor Independente, <a href="https://wsio.lol" style="color:#111">WSIO</a></h3><span class="date">ago 2026 – Presente</span></div>
+        <p class="desc">Meu gerenciador de links. Uma bio page com todos os seus links, mais estatísticas de cliques para saber o que o pessoal abre. Repo privado.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Estagiário Eletricista, <a href="https://www.gbelettromeccanica.org" style="color:#111">G.B. Elettromeccanica</a></h3><span class="date">fev 2026 – mar 2026</span></div>
+        <p class="meta">Fano, Itália</p>
+        <p class="desc">Criei um gerador de recibos para documentos de clientes e migrei de HTML/CSS/JavaScript para React. Montei e testei máquinas, reparei fiação e iluminação.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Estagiário Eletricista, <a href="https://www.tecnoelettronica.it/" style="color:#111">TecnoElettronica</a></h3><span class="date">jan 2025 – fev 2025</span></div>
+        <p class="meta">Fano, Itália</p>
+        <p class="desc">Automação industrial e fiação de painéis elétricos, testes e controle de qualidade. Conhecimento de sistemas PLC/SCADA.</p>
+      </div>
+    </section>
+
+    <section class="skills">
+      <h2>Habilidades</h2>
+      <p><strong>Linguagens</strong> · TypeScript, JavaScript, Go, Java, SQL</p>
+      <p><strong>Backend</strong> · Node.js, Express, Gin, REST APIs, WebSockets, JWT, BullMQ, Bun</p>
+      <p><strong>Dados</strong> · PostgreSQL, SQLite, Redis, Prisma, GORM</p>
+      <p><strong>DevOps</strong> · Docker, GitHub Actions, Linux, VPS, Biome, testing</p>
+      <p><strong>Frontend</strong> · React, Next.js</p>
+      <p><strong>Idiomas</strong> · Português (Nativo), Italiano (Fluente), Inglês (B2)</p>
+    </section>
+
+    <section>
+      <h2>Educação</h2>
+      <div class="item">
+        <div class="row"><h3>Tecnologia da Informação e Telecomunicações</h3><span class="date">Conclusão: jun 2028</span></div>
+        <p class="meta">Istituto Tecnico Industriale "Don Luigi Orione", Fano</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Certificado de Técnico Eletricista, 100/100</h3><span class="date">jun 2026</span></div>
+        <p class="meta">Centro Formazione Professionale, Don Orione Fano</p>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
