@@ -81,6 +81,7 @@
     color: #888;
     margin-bottom: 4px;
   }
+  .sum { font-size: 13px; line-height: 1.65; color: #333; margin-top: 8px; }
   .item { padding: 14px 0; border-top: 1px solid #e4e2de; }
   .item:first-of-type { border-top: none; }
   section > h2 + .item { border-top: none; }
@@ -88,8 +89,9 @@
   .row h3 { font-size: 14.5px; font-weight: 700; }
   .row .date { font-size: 12px; color: #888; white-space: nowrap; }
   .item .meta { font-size: 12.5px; color: #555; margin-top: 3px; }
-  .item p.desc { font-size: 13px; line-height: 1.65; color: #333; margin-top: 7px; }
-  .item p.desc + p.desc { margin-top: 5px; }
+  .item ul.bl { list-style: disc; padding-left: 18px; margin-top: 7px; }
+  .item ul.bl li { font-size: 13px; line-height: 1.6; color: #333; margin-bottom: 4px; }
+  .item ul.bl li:last-child { margin-bottom: 0; }
   .skills p { font-size: 13px; line-height: 2; color: #333; }
   .skills strong { font-weight: 600; }
   footer { margin-top: 34px; padding-top: 14px; border-top: 1px solid #e4e2de; font-size: 12px; color: #888; }
@@ -98,11 +100,13 @@
   @media print {
     body { background: none; padding: 0; }
     .toolbar { display: none; }
-    .sheet { box-shadow: none; max-width: none; margin: 0; padding: 30px 40px 32px; }
-    section { margin-top: 24px; }
-    .item { padding: 10px 0; }
-    .item p.desc { line-height: 1.5; margin-top: 5px; }
-    .skills p { line-height: 1.75; }
+    .sheet { box-shadow: none; max-width: none; margin: 0; padding: 20px 32px 20px; }
+    section { margin-top: 16px; }
+    .sum { margin-top: 6px; line-height: 1.55; }
+    .item { padding: 8px 0; }
+    .item ul.bl { margin-top: 4px; }
+    .item ul.bl li { line-height: 1.45; margin-bottom: 3px; }
+    .skills p { line-height: 1.6; }
     header .sub { margin-top: 6px; }
     header .seek { margin-top: 3px; }
     .contact { margin-top: 12px; padding-top: 12px; }
@@ -112,7 +116,7 @@
 <body>
   <div class="toolbar">
     <button onclick="window.print()">Stampa / Salva come PDF</button>
-    <span style="margin-left:auto"><a href="/cv/">EN</a> · IT · <a href="/cv/pt/">PT</a></span>
+    <span style="margin-left:auto"><a href="/cv/" style="color:#555">EN</a> · IT · <a href="/cv/pt/" style="color:#555">PT</a></span>
   </div>
   <div class="sheet">
     <header>
@@ -130,25 +134,40 @@
     </header>
 
     <section>
-      <h2>Esperienza</h2>
+      <h2>Profilo</h2>
+      <p class="sum">Junior Backend Developer part-time parallelamente alla scuola. Stack principale: TypeScript, Node.js e Go, con PostgreSQL, Redis, Docker e CI/CD. Realizzato un bot WhatsApp per 972 giocatori e un link manager con statistiche; infrastruttura VPS personale con test e monitoraggio.</p>
+    </section>
+
+    <section>
+      <h2>Esperienza Lavorativa</h2>
       <div class="item">
         <div class="row"><h3>Sviluppatore Indipendente, <a href="https://ninezinho.site" style="color:#111">n9ne</a></h3><span class="date">lug 2026 – Presente</span></div>
-        <p class="desc">Ho creato un bot WhatsApp usato da <strong>972 giocatori</strong> in <strong>3 gruppi</strong>. Gestisce oltre <strong>325.000 messaggi</strong> e <strong>108.000 comandi</strong>.</p>
-        <p class="desc"><strong>Oltre 200 comandi</strong>, tra cui IA, OCR e trascrizione, più una REST API per il monitoraggio. Health check sotto i <strong>10 ms</strong>, memoria sotto i <strong>200 MB</strong>. Repo privata, walkthrough su richiesta.</p>
+        <ul class="bl">
+          <li>Realizzato un bot WhatsApp per <strong>972 giocatori</strong> in <strong>3 gruppi</strong>, con oltre <strong>325.000 messaggi</strong> e <strong>108.000 comandi</strong>.</li>
+          <li>Scritti <strong>oltre 200 comandi</strong>, tra cui IA, OCR e trascrizione, più una REST API per il monitoraggio e permessi su database.</li>
+          <li>Health check sotto i <strong>10 ms</strong> e memoria sotto i <strong>200 MB</strong> con test, controlli Biome, logging, backup e deploy su VPS. Repo privata, walkthrough su richiesta.</li>
+        </ul>
       </div>
       <div class="item">
         <div class="row"><h3>Sviluppatore Indipendente, <a href="https://wsio.lol" style="color:#111">WSIO</a></h3><span class="date">ago 2026 – Presente</span></div>
-        <p class="desc">Il mio link manager. Una bio page con tutti i tuoi link, più statistiche sui clic per sapere cosa apre la gente. Repo privata.</p>
+        <ul class="bl">
+          <li>Realizzato un link manager personale: una bio page con link, temi e statistiche sui clic. Backend Go, Gin e PostgreSQL, frontend Next.js. Repo privata.</li>
+        </ul>
       </div>
       <div class="item">
         <div class="row"><h3>Tirocinante Elettricista, <a href="https://www.gbelettromeccanica.org" style="color:#111">G.B. Elettromeccanica</a></h3><span class="date">feb 2026 – mar 2026</span></div>
         <p class="meta">Fano, Italia</p>
-        <p class="desc">Ho creato un generatore di ricevute per i documenti dei clienti e l’ho portato da HTML/CSS/JavaScript a React. Ho assemblato e testato macchinari, riparato cablaggi e illuminazione.</p>
+        <ul class="bl">
+          <li>Realizzato un generatore di ricevute per i documenti dei clienti; migrato da HTML/CSS/JavaScript a React.</li>
+          <li>Assemblato e testato macchinari; riparati cablaggi e impianti di illuminazione.</li>
+        </ul>
       </div>
       <div class="item">
         <div class="row"><h3>Tirocinante Elettricista, <a href="https://www.tecnoelettronica.it/" style="color:#111">TecnoElettronica</a></h3><span class="date">gen 2025 – feb 2025</span></div>
         <p class="meta">Fano, Italia</p>
-        <p class="desc">Automazione industriale e cablaggio di quadri elettrici, test e controllo qualità accanto ai tecnici.</p>
+        <ul class="bl">
+          <li>Cablati quadri elettrici e macchinari automatizzati; testati e controllato qualità.</li>
+        </ul>
       </div>
     </section>
 

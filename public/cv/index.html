@@ -81,6 +81,7 @@
     color: #888;
     margin-bottom: 4px;
   }
+  .sum { font-size: 13px; line-height: 1.65; color: #333; margin-top: 8px; }
   .item { padding: 14px 0; border-top: 1px solid #e4e2de; }
   .item:first-of-type { border-top: none; }
   section > h2 + .item { border-top: none; }
@@ -88,8 +89,9 @@
   .row h3 { font-size: 14.5px; font-weight: 700; }
   .row .date { font-size: 12px; color: #888; white-space: nowrap; }
   .item .meta { font-size: 12.5px; color: #555; margin-top: 3px; }
-  .item p.desc { font-size: 13px; line-height: 1.65; color: #333; margin-top: 7px; }
-  .item p.desc + p.desc { margin-top: 5px; }
+  .item ul.bl { list-style: disc; padding-left: 18px; margin-top: 7px; }
+  .item ul.bl li { font-size: 13px; line-height: 1.6; color: #333; margin-bottom: 4px; }
+  .item ul.bl li:last-child { margin-bottom: 0; }
   .skills p { font-size: 13px; line-height: 2; color: #333; }
   .skills strong { font-weight: 600; }
   footer { margin-top: 34px; padding-top: 14px; border-top: 1px solid #e4e2de; font-size: 12px; color: #888; }
@@ -98,11 +100,13 @@
   @media print {
     body { background: none; padding: 0; }
     .toolbar { display: none; }
-    .sheet { box-shadow: none; max-width: none; margin: 0; padding: 30px 40px 32px; }
-    section { margin-top: 24px; }
-    .item { padding: 10px 0; }
-    .item p.desc { line-height: 1.5; margin-top: 5px; }
-    .skills p { line-height: 1.75; }
+    .sheet { box-shadow: none; max-width: none; margin: 0; padding: 24px 36px 24px; }
+    section { margin-top: 18px; }
+    .sum { margin-top: 6px; line-height: 1.55; }
+    .item { padding: 8px 0; }
+    .item ul.bl { margin-top: 4px; }
+    .item ul.bl li { line-height: 1.45; margin-bottom: 3px; }
+    .skills p { line-height: 1.6; }
     header .sub { margin-top: 6px; }
     header .seek { margin-top: 3px; }
     .contact { margin-top: 12px; padding-top: 12px; }
@@ -117,7 +121,7 @@
   <div class="sheet">
     <header>
       <h1>Luiz Miranda</h1>
-      <p class="sub">Junior Backend Developer. I build web apps and automations people actually use.</p>
+      <p class="sub">Junior Backend Developer building web apps and automations people actually use.</p>
       <p class="seek">Seeking part-time roles (remote or flexible hybrid) alongside school.</p>
       <div class="contact">
         <span><span class="lbl">Email</span> <a href="mailto:contact@luiz.ink">contact@luiz.ink</a></span>
@@ -130,25 +134,40 @@
     </header>
 
     <section>
-      <h2>Experience</h2>
+      <h2>Summary</h2>
+      <p class="sum">Junior Backend Developer working part-time alongside school. Core stack of TypeScript, Node.js and Go, with PostgreSQL, Redis, Docker and CI/CD. Shipped a WhatsApp bot serving 972 players and a link manager with click analytics; runs personal VPS infrastructure with tests and monitoring.</p>
+    </section>
+
+    <section>
+      <h2>Work Experience</h2>
       <div class="item">
         <div class="row"><h3>Independent Developer, <a href="https://ninezinho.site" style="color:#111">n9ne</a></h3><span class="date">Jul 2026 – Present</span></div>
-        <p class="desc">I built a WhatsApp bot that <strong>972 players</strong> use across <strong>3 groups</strong>, handling <strong>325,000+ messages</strong> and <strong>108,000+ commands</strong>.</p>
-        <p class="desc"><strong>200+ commands</strong> including AI, OCR and transcription, plus a REST API for monitoring. Health checks under <strong>10 ms</strong>, memory under <strong>200 MB</strong>. Private repo, walkthrough on request.</p>
+        <ul class="bl">
+          <li>Built a WhatsApp bot serving <strong>972 players</strong> across <strong>3 groups</strong>, handling <strong>325,000+ messages</strong> and <strong>108,000+ commands</strong>.</li>
+          <li>Wrote <strong>200+ commands</strong> including AI, OCR and transcription, plus a REST API for monitoring and database-backed permissions.</li>
+          <li>Keep health checks under <strong>10 ms</strong> and memory under <strong>200 MB</strong> with tests, Biome checks, logging, backups and VPS deploys. Private repo, walkthrough on request.</li>
+        </ul>
       </div>
       <div class="item">
         <div class="row"><h3>Independent Developer, <a href="https://wsio.lol" style="color:#111">WSIO</a></h3><span class="date">Aug 2026 – Present</span></div>
-        <p class="desc">My link manager. One bio page with all your links, plus click stats so you know what people open. Private repo.</p>
+        <ul class="bl">
+          <li>Built a personal link manager: one bio page with links, themes and click stats. Go, Gin and PostgreSQL backend, Next.js frontend. Private repo.</li>
+        </ul>
       </div>
       <div class="item">
         <div class="row"><h3>Electrical Intern, <a href="https://www.gbelettromeccanica.org" style="color:#111">G.B. Elettromeccanica</a></h3><span class="date">Feb 2026 – Mar 2026</span></div>
         <p class="meta">Fano, Italy</p>
-        <p class="desc">Built a receipt generator for client documents and moved it from HTML/CSS/JavaScript to React. Assembled and tested machines, repaired wiring and lighting.</p>
+        <ul class="bl">
+          <li>Built a receipt generator for client documents; migrated it from HTML/CSS/JavaScript to React.</li>
+          <li>Assembled and tested machines; repaired wiring and lighting systems.</li>
+        </ul>
       </div>
       <div class="item">
         <div class="row"><h3>Electrical Intern, <a href="https://www.tecnoelettronica.it/" style="color:#111">TecnoElettronica</a></h3><span class="date">Jan 2025 – Feb 2025</span></div>
         <p class="meta">Fano, Italy</p>
-        <p class="desc">Industrial automation and control-panel wiring, testing and quality control alongside the technicians.</p>
+        <ul class="bl">
+          <li>Wired control panels and automated machinery; tested and performed quality control.</li>
+        </ul>
       </div>
     </section>
 
