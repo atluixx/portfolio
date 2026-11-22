@@ -2,7 +2,7 @@
 
 A static Astro portfolio based on `~/Downloads/fag.png`. It uses Tailwind CSS and Lucide Astro icons, with small CSS animations and no client framework.
 
-Live site: [www.luiz.ink](https://www.luiz.ink/). The Vercel `portfolio` project is connected to this repository's `main` branch.
+Live site: [www.luiz.ink](https://www.luiz.ink/). Pushes to `main` build the static site in GitHub Actions and rsync `dist/` to the VPS (`.github/workflows/deploy.yml`); nginx serves it from `/var/www/luiz.ink`. Needs the `VPS_HOST`, `VPS_USER` and `VPS_SSH_KEY` repo secrets.
 
 Headings use the locally hosted Space Grotesk font and body text uses JetBrains Mono — the typeface of the tools a TypeScript/Go developer lives in. Both are SIL Open Font licensed; see [`public/fonts/OFL.txt`](public/fonts/OFL.txt).
 
