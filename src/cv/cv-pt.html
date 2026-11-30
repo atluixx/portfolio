@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,22 +7,22 @@
 <style>
   @font-face {
     font-family: 'Archivo';
-    src: url('fonts/archivo-latin-400.woff2') format('woff2');
+    src: url('/cv/fonts/archivo-latin-400.woff2') format('woff2');
     font-weight: 400; font-style: normal; font-display: swap;
   }
   @font-face {
     font-family: 'Archivo';
-    src: url('fonts/archivo-latin-600.woff2') format('woff2');
+    src: url('/cv/fonts/archivo-latin-600.woff2') format('woff2');
     font-weight: 600; font-style: normal; font-display: swap;
   }
   @font-face {
     font-family: 'Archivo';
-    src: url('fonts/archivo-latin-700.woff2') format('woff2');
+    src: url('/cv/fonts/archivo-latin-700.woff2') format('woff2');
     font-weight: 700; font-style: normal; font-display: swap;
   }
   @font-face {
     font-family: 'Archivo';
-    src: url('fonts/archivo-latin-800.woff2') format('woff2');
+    src: url('/cv/fonts/archivo-latin-800.woff2') format('woff2');
     font-weight: 800; font-style: normal; font-display: swap;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -117,78 +117,78 @@
 </head>
 <body>
   <div class="toolbar">
-    <button onclick="window.print()">Stampa / Salva come PDF</button>
-    <span style="margin-left:auto"><a href="/cv/" style="color:#555">EN</a> · IT · <a href="/cv/pt/" style="color:#555">PT</a></span>
+    <button onclick="window.print()">Imprimir / Salvar como PDF</button>
+    <span style="margin-left:auto"><a href="/en/cv" style="color:#555">EN</a> · <a href="/it/cv" style="color:#555">IT</a> · PT</span>
   </div>
   <div class="sheet">
     <header>
       <h1>Luiz Miranda</h1>
-      <p class="sub">Junior Backend Developer. Sviluppo app web e automazioni che le persone usano davvero.</p>
-      <p class="seek">Cerco ruoli part-time (da remoto o ibridi flessibili) parallelamente alla scuola.</p>
+      <p class="sub">Desenvolvedor Backend Júnior. Crio apps web e automações que as pessoas realmente usam.</p>
+      <p class="seek">Busco vagas part-time (remotas ou híbridas flexíveis) conciliando com a escola.</p>
       <div class="contact">
         <span><span class="lbl">Email</span> <a href="mailto:contact@luiz.ink">contact@luiz.ink</a></span>
         <span>+39 327 662 4337</span>
-        <span>Fano, Italia</span>
-        <span><span class="lbl">Sito</span> <a href="https://luiz.ink">luiz.ink</a></span>
+        <span>Fano, Itália</span>
+        <span><span class="lbl">Site</span> <a href="https://luiz.ink">luiz.ink</a></span>
         <span><span class="lbl">GitHub</span> <a href="https://github.com/atluixx">github.com/atluixx</a></span>
         <span><span class="lbl">LinkedIn</span> <a href="https://www.linkedin.com/in/miranda-luiz">linkedin.com/in/miranda-luiz</a></span>
       </div>
     </header>
 
     <section>
-      <h2>Profilo</h2>
-      <p class="sum">Junior Backend Developer part-time parallelamente alla scuola. TypeScript, Node.js e Go con PostgreSQL, Redis, Docker e CI/CD: un bot WhatsApp da 972 giocatori, un link manager con statistiche, tutto su VPS personale.</p>
+      <h2>Resumo</h2>
+      <p class="sum">Desenvolvedor Backend Júnior part-time conciliando com a escola. TypeScript, Node.js e Go com PostgreSQL, Redis, Docker e CI/CD: um bot de WhatsApp com 972 jogadores, um gerenciador de links com analytics, tudo numa VPS própria.</p>
     </section>
 
     <section>
-      <h2>Esperienza Lavorativa</h2>
+      <h2>Experiência Profissional</h2>
       <div class="item">
-        <div class="row"><h3>Sviluppatore Indipendente, <a href="https://ninezinho.site" style="color:#111">n9ne</a></h3><span class="date">lug 2026 – Presente</span></div>
+        <div class="row"><h3>Desenvolvedor Independente, <a href="https://ninezinho.site" style="color:#111">n9ne</a></h3><span class="date">jul 2026 – Presente</span></div>
         <ul class="bl">
-          <li>• Realizzato un bot WhatsApp per <strong>972 giocatori</strong> in <strong>3 gruppi</strong>: oltre <strong>325.000 messaggi</strong>, <strong>108.000 comandi</strong>, <strong>più di 200 comandi</strong> tra cui IA, OCR e trascrizione.</li>
-          <li>• REST API per il monitoraggio, health check sotto i <strong>10 ms</strong>, memoria sotto i <strong>200 MB</strong>; test, Biome, logging, backup, deploy su VPS. Repo privata, walkthrough su richiesta.</li>
+          <li>• Criei um bot de WhatsApp para <strong>972 jogadores</strong> em <strong>3 grupos</strong>: mais de <strong>325.000 mensagens</strong>, <strong>108.000 comandos</strong>, <strong>mais de 200 comandos</strong> incluindo IA, OCR e transcrição.</li>
+          <li>• Entreguei API REST para monitoramento, com health checks abaixo de <strong>10 ms</strong> e memória abaixo de <strong>200 MB</strong>; testes, Biome, logging, backups e deploys em VPS. Repo privado, demonstro sob solicitação.</li>
         </ul>
       </div>
       <div class="item">
-        <div class="row"><h3>Sviluppatore Indipendente, <a href="https://wsio.lol" style="color:#111">WSIO</a></h3><span class="date">ago 2026 – Presente</span></div>
+        <div class="row"><h3>Desenvolvedor Independente, <a href="https://wsio.lol" style="color:#111">WSIO</a></h3><span class="date">ago 2026 – Presente</span></div>
         <ul class="bl">
-          <li>• Realizzato un link manager personale: una bio page con link, temi e statistiche sui clic. Backend Go, Gin e PostgreSQL, frontend Next.js. Repo privata.</li>
+          <li>• Lancei um gerenciador de links pessoal: uma bio page com links, temas e estatísticas de cliques. Backend Go, Gin e PostgreSQL, frontend Next.js. Repo privado.</li>
         </ul>
       </div>
       <div class="item">
-        <div class="row"><h3>Tirocinante Elettricista, <a href="https://www.gbelettromeccanica.org" style="color:#111">G.B. Elettromeccanica</a></h3><span class="date">feb 2026 – mar 2026</span></div>
-        <p class="meta">Fano, Italia</p>
+        <div class="row"><h3>Estagiário Eletricista, <a href="https://www.gbelettromeccanica.org" style="color:#111">G.B. Elettromeccanica</a></h3><span class="date">fev 2026 – mar 2026</span></div>
+        <p class="meta">Fano, Itália</p>
         <ul class="bl">
-          <li>• Realizzato un generatore di ricevute per i clienti e migrato da HTML/CSS/JavaScript a React; assemblato e testato macchinari.</li>
+          <li>• Desenvolvi um gerador de recibos para clientes e migrei de HTML/CSS/JavaScript para React; montei e testei máquinas.</li>
         </ul>
       </div>
       <div class="item">
-        <div class="row"><h3>Tirocinante Elettricista, <a href="https://www.tecnoelettronica.it/" style="color:#111">TecnoElettronica</a></h3><span class="date">gen 2025 – feb 2025</span></div>
-        <p class="meta">Fano, Italia</p>
+        <div class="row"><h3>Estagiário Eletricista, <a href="https://www.tecnoelettronica.it/" style="color:#111">TecnoElettronica</a></h3><span class="date">jan 2025 – fev 2025</span></div>
+        <p class="meta">Fano, Itália</p>
         <ul class="bl">
-          <li>• Cablati quadri elettrici e macchinari automatizzati; testati e controllato qualità.</li>
+          <li>• Testei painéis elétricos e máquinas automatizadas; fiz controle de qualidade.</li>
         </ul>
       </div>
     </section>
 
     <section class="skills">
-      <h2>Competenze</h2>
-      <p><strong>Linguaggi</strong> · TypeScript, JavaScript, Go, Java, SQL</p>
+      <h2>Habilidades</h2>
+      <p><strong>Linguagens</strong> · TypeScript, JavaScript, Go, Java, SQL</p>
       <p><strong>Backend</strong> · Node.js, Express, Gin, REST APIs, WebSockets, JWT, BullMQ, Bun</p>
-      <p><strong>Dati</strong> · PostgreSQL, SQLite, Redis, Prisma, GORM</p>
+      <p><strong>Dados</strong> · PostgreSQL, SQLite, Redis, Prisma, GORM</p>
       <p><strong>DevOps</strong> · Docker, GitHub Actions, Linux, VPS, Biome, testing</p>
       <p><strong>Frontend</strong> · React, Next.js</p>
-      <p><strong>Lingue</strong> · Portoghese (Madrelingua), Italiano (Fluente), Inglese (B2)</p>
+      <p><strong>Idiomas</strong> · Português (Nativo), Italiano (Fluente), Inglês (B2)</p>
     </section>
 
     <section>
-      <h2>Istruzione</h2>
+      <h2>Educação</h2>
       <div class="item">
-        <div class="row"><h3>Indirizzo Informatica e Telecomunicazioni</h3><span class="date">Diploma previsto: giu 2028</span></div>
+        <div class="row"><h3>Tecnologia da Informação e Telecomunicações</h3><span class="date">Conclusão: jun 2028</span></div>
         <p class="meta">Istituto Tecnico Industriale "Don Luigi Orione", Fano</p>
       </div>
       <div class="item">
-        <div class="row"><h3>Qualifica di Tecnico Elettricista, 100/100</h3><span class="date">giu 2026</span></div>
+        <div class="row"><h3>Certificado de Técnico Eletricista, 100/100</h3><span class="date">jun 2026</span></div>
         <p class="meta">Centro Formazione Professionale, Don Orione Fano</p>
       </div>
     </section>
