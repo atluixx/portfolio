@@ -1,14 +1,7 @@
 ---
+import { copyByLocale, type Locale } from '../i18n';
+import HomePage from '../components/HomePage.astro';
+
+const copy = copyByLocale.en;
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0;url=/en/" />
-    <link rel="canonical" href="/en/" />
-    <title>Luiz Miranda</title>
-    <script is:inline>window.location.replace('/en/');</script>
-  </head>
-  <body></body>
-</html>
+<HomePage lang="en" copy={copy} />
