@@ -1,7 +1,6 @@
 ---
 import { site } from '../../config';
 import { copyByLocale, getLocale, locales, localePath, type Locale } from '../../i18n';
-import oceanSunset from '../../data/ocean-sunset.txt?raw';
 import '../../styles/global.css';
 
 export function getStaticPaths() {
@@ -44,27 +43,40 @@ const heart = String.raw`  **   **
     <link rel="preload" href="/fonts/space-grotesk-latin-500.woff2" as="font" type="font/woff2" crossorigin />
     <title>{words.title}</title>
     <style>
-      main { width: 100%; max-width: 1080px; margin-inline: auto; padding: 108px 20px 64px; }
-      h1 { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(34px, 6vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1; text-align: center; text-wrap: balance; }
-      .lede { max-width: 62ch; margin: 12px auto 30px; color: var(--muted); font-size: 13px; line-height: 1.6; text-align: center; }
-      .ocean-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 1rem; background: var(--background); scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
-      .ocean-scroll::-webkit-scrollbar { height: 8px; }
-      .ocean-scroll::-webkit-scrollbar-track { background: transparent; }
-      .ocean-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 1rem; }
-      .ocean { display: block; width: max-content; min-width: 100%; margin: 0 auto; padding: 18px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(6px, .72vw, 8px); line-height: .95; letter-spacing: 0; white-space: pre; color: var(--foreground); }
-      .heart-panel { display: grid; place-items: center; margin-top: 22px; padding: 26px 20px; border: 1px solid var(--border); border-radius: 1rem; }
+      ascii-art {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: block;
+        width: max-content;
+        height: max-content;
+        max-width: none;
+        overflow: hidden;
+        z-index: 0;
+        color: var(--foreground);
+        opacity: .7;
+        pointer-events: none;
+      }
+      main { position: relative; z-index: 1; width: 100%; max-width: 1080px; margin-inline: auto; padding: 108px 20px 64px; }
+      .intro { max-width: 620px; margin-inline: auto; padding: 24px 26px; border: 1px solid var(--border); border-radius: 1rem; background: color-mix(in srgb, var(--background) 86%, transparent); text-align: center; }
+      h1 { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(34px, 6vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1; text-wrap: balance; }
+      .lede { max-width: 52ch; margin: 12px auto 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+      .heart-panel { display: grid; place-items: center; margin: 22px auto 0; max-width: 620px; padding: 26px 20px; border: 1px solid var(--border); border-radius: 1rem; background: color-mix(in srgb, var(--background) 86%, transparent); }
       .heart { margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(18px, 3.4vw, 34px); line-height: 1; letter-spacing: .22em; white-space: pre; color: var(--foreground); }
-      footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; padding: 28px 20px 40px; color: var(--muted); font-size: 11px; text-align: center; }
+      footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; width: calc(100% - 40px); max-width: 620px; margin: 0 auto 24px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 1rem; background: color-mix(in srgb, var(--background) 86%, transparent); color: var(--muted); font-size: 11px; text-align: center; }
       footer a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
       footer a:hover { color: var(--foreground); }
       a:focus-visible, button:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
+    <script is:inline type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
     <script is:inline>
       try { document.documentElement.dataset.theme = localStorage.getItem('theme') || document.documentElement.dataset.theme; } catch {}
     </script>
   </head>
   <body class="min-h-svh font-mono text-[15px] leading-[1.55]">
+    <ascii-art id="sunset" piece="ocean-sunset" look="dots" dot-size="72" density="161" size="12" aria-hidden="true"></ascii-art>
     <header class="fixed inset-x-0 top-4 z-20 px-4">
       <nav class="mx-auto flex h-[52px] w-full max-w-[1080px] items-center gap-1 rounded-standard border border-line bg-page/85 px-2 shadow-lg backdrop-blur" aria-label="Primary">
         <a href={localePath(lang)} class="display-font px-3 text-[15px] tracking-[-.4px] text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">luiz<span class="text-soft">.</span></a>
@@ -78,10 +90,9 @@ const heart = String.raw`  **   **
       </nav>
     </header>
     <main>
-      <h1>{words.title}</h1>
-      <p class="lede">{words.description}</p>
-      <div class="ocean-scroll">
-        <pre class="ocean">{oceanSunset}</pre>
+      <div class="intro">
+        <h1>{words.title}</h1>
+        <p class="lede">{words.description}</p>
       </div>
       <div class="heart-panel">
         <pre class="heart" role="img" aria-label={words.heartLabel}>{heart}</pre>
@@ -92,5 +103,23 @@ const heart = String.raw`  **   **
       <span aria-hidden="true">·</span>
       <a href={localePath(lang)}>{words.back}</a>
     </footer>
+    <script is:inline>
+      const sunset = document.getElementById('sunset');
+      if (sunset) {
+        const COLS = 192, ROWS = 108, CELL = 0.602;
+        const fit = () => {
+          const byWidth = window.innerWidth / (COLS * CELL);
+          const byHeight = window.innerHeight / (ROWS * CELL);
+          sunset.setAttribute('size', String(Math.ceil(Math.max(byWidth, byHeight) * 1.08)));
+        };
+        fit();
+        let queued = false;
+        addEventListener('resize', () => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(() => { queued = false; fit(); });
+        }, { passive: true });
+      }
+    </script>
   </body>
 </html>
