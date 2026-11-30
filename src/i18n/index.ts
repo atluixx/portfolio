@@ -44,6 +44,13 @@ export interface Copy {
     readonly label: string;
     readonly links: readonly { readonly label: string; readonly href: string; readonly icon: 'x' | 'linkedin' }[];
   };
+  readonly ilovesarah: {
+    readonly title: string;
+    readonly description: string;
+    readonly heartLabel: string;
+    readonly credit: string;
+    readonly back: string;
+  };
 }
 
 const projects = site.work.projects;
@@ -57,6 +64,13 @@ export const copyByLocale: Record<Locale, Copy> = {
     about: site.about,
     contact: site.contact,
     social: site.social,
+    ilovesarah: {
+      title: 'Sarah',
+      description: 'An ocean sunset and a little heart, just for you.',
+      heartLabel: 'I love you',
+      credit: 'Ocean Sunset ASCII art by ASCII Magic',
+      back: 'Back to site',
+    },
   },
   it: {
     meta: {
@@ -91,6 +105,13 @@ export const copyByLocale: Record<Locale, Copy> = {
     },
     contact: { label: 'Lavoriamo insieme', email: site.contact.email, copyLabel: 'Copia email', copiedLabel: 'Copiato' },
     social: { label: 'Connettiamoci', links: site.social.links },
+    ilovesarah: {
+      title: 'Sarah',
+      description: 'Un tramonto sull’oceano e un piccolo cuore, solo per te.',
+      heartLabel: 'Ti amo',
+      credit: 'Ocean Sunset ASCII art by ASCII Magic',
+      back: 'Torna al sito',
+    },
   },
   pt: {
     meta: {
@@ -125,6 +146,13 @@ export const copyByLocale: Record<Locale, Copy> = {
     },
     contact: { label: 'Trabalha comigo', email: site.contact.email, copyLabel: 'Copiar email', copiedLabel: 'Copiado' },
     social: { label: 'Vamos conectar', links: site.social.links },
+    ilovesarah: {
+      title: 'Sarah',
+      description: 'Um pôr do sol sobre o oceano e um pequeno coração, só para ti.',
+      heartLabel: 'Amo-te',
+      credit: 'Ocean Sunset ASCII art by ASCII Magic',
+      back: 'Voltar ao site',
+    },
   },
 };
 

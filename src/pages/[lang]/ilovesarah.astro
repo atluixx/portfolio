@@ -1,0 +1,96 @@
+---
+import { site } from '../../config';
+import { copyByLocale, getLocale, locales, localePath, type Locale } from '../../i18n';
+import oceanSunset from '../../data/ocean-sunset.txt?raw';
+import '../../styles/global.css';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const copy = copyByLocale[lang];
+const words = copy.ilovesarah;
+const canonicalUrl = new URL(localePath(lang, 'ilovesarah'), copy.meta.siteUrl).toString();
+const c = site.theme;
+const colors = `--light-background:${c.light.background};--light-foreground:${c.light.foreground};--light-muted:${c.light.muted};--light-soft:${c.light.soft};--light-border:${c.light.border};--dark-background:${c.dark.background};--dark-foreground:${c.dark.foreground};--dark-muted:${c.dark.muted};--dark-soft:${c.dark.soft};--dark-border:${c.dark.border}`;
+const heart = String.raw`  **   **  
+ ********* 
+***********
+ ********* 
+  *******  
+   *****   
+    ***    
+     *     `;
+---
+<!doctype html>
+<html lang={copy.meta.language} data-theme={site.theme.default} style={colors}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content={words.description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={words.title} />
+    <meta property="og:description" content={words.description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={words.title} />
+    <meta name="twitter:description" content={words.description} />
+    <meta name="theme-color" content={c.dark.background} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-latin-500.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{words.title}</title>
+    <style>
+      main { width: 100%; max-width: 1080px; margin-inline: auto; padding: 108px 20px 64px; }
+      h1 { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(34px, 6vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1; text-align: center; text-wrap: balance; }
+      .lede { max-width: 62ch; margin: 12px auto 30px; color: var(--muted); font-size: 13px; line-height: 1.6; text-align: center; }
+      .ocean-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 1rem; background: var(--background); scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
+      .ocean-scroll::-webkit-scrollbar { height: 8px; }
+      .ocean-scroll::-webkit-scrollbar-track { background: transparent; }
+      .ocean-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 1rem; }
+      .ocean { display: block; width: max-content; min-width: 100%; margin: 0 auto; padding: 18px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(6px, .72vw, 8px); line-height: .95; letter-spacing: 0; white-space: pre; color: var(--foreground); }
+      .heart-panel { display: grid; place-items: center; margin-top: 22px; padding: 26px 20px; border: 1px solid var(--border); border-radius: 1rem; }
+      .heart { margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(18px, 3.4vw, 34px); line-height: 1; letter-spacing: .22em; white-space: pre; color: var(--foreground); }
+      footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; padding: 28px 20px 40px; color: var(--muted); font-size: 11px; text-align: center; }
+      footer a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+      footer a:hover { color: var(--foreground); }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+    <script is:inline>
+      try { document.documentElement.dataset.theme = localStorage.getItem('theme') || document.documentElement.dataset.theme; } catch {}
+    </script>
+  </head>
+  <body class="min-h-svh font-mono text-[15px] leading-[1.55]">
+    <header class="fixed inset-x-0 top-4 z-20 px-4">
+      <nav class="mx-auto flex h-[52px] w-full max-w-[1080px] items-center gap-1 rounded-standard border border-line bg-page/85 px-2 shadow-lg backdrop-blur" aria-label="Primary">
+        <a href={localePath(lang)} class="display-font px-3 text-[15px] tracking-[-.4px] text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">luiz<span class="text-soft">.</span></a>
+        <div class="ml-auto flex items-center gap-1">
+          <nav class="flex items-center gap-1" aria-label={copy.ui.languageLabel}>
+            {locales.map((other) => (
+              <a href={localePath(other, 'ilovesarah')} lang={other} aria-current={other === lang ? 'page' : undefined} class={`rounded-standard px-2 py-1 text-[11px] uppercase text-muted transition-colors hover:bg-line hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${other === lang ? 'text-ink' : ''}`}>{other}</a>
+            ))}
+          </nav>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <h1>{words.title}</h1>
+      <p class="lede">{words.description}</p>
+      <div class="ocean-scroll">
+        <pre class="ocean">{oceanSunset}</pre>
+      </div>
+      <div class="heart-panel">
+        <pre class="heart" role="img" aria-label={words.heartLabel}>{heart}</pre>
+      </div>
+    </main>
+    <footer>
+      <a href="https://www.ascii-magic.com/ascii/ocean-sunset" target="_blank" rel="noopener noreferrer">{words.credit}</a>
+      <span aria-hidden="true">·</span>
+      <a href={localePath(lang)}>{words.back}</a>
+    </footer>
+  </body>
+</html>
